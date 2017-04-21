@@ -58,3 +58,57 @@ En el momento que esté levantada, si vamos a un navegador y abrimos la web: htt
 
 ## Nuestra API.
 
+La API que hemos construido para esta asignatura tiene dos funciones básicas: Guardar las medidas capturadas por el Arduino en Mongo y obtener todas las medidas guardadas para ser consumidas por una aplicación de Android, una web, etc.
+
+En este caso, solo vamos a definir un recurso: medidas. Y por otro lado, manejamos las peticiones GET y POST que se realicen sobre el mismo.
+
+Empecemos por la petición GET:
+
+```python
+ def get(self):
+        db = self.application.database
+        medidasdb = db.medidas
+        cursor = medidasdb.find({},{"_id":0})
+        medidas = list(cursor)
+        self.write("{\"medidas\":[")
+        for document in medidas[:len(medidas)-1]:
+            self.write(document)
+            self.write(",")
+        self.write(medidas[-1])
+        self.write("]}")
+```
+
+Solamente tenemos que realizar la conexión con la base de datos y obtener los valores de la colección de medidas. Para que pueda ser consumido, lo devolvemos en formato JSON.
+
+Sobre la operación POST:
+
+```python
+    def post(self):
+        db = self.application.database
+        data = self.request.body.decode('utf-8')
+        values = data.split("&")
+        temperature = values[0].split("=")[1]
+        humidity = values[1].split("=")[1]
+        data = "{\"Temperatura\":" + str(temperature) + ", \"Fecha\":\"" + str(datetime.now().strftime('%Y/%m/%d %H:%M:%S')) + "\", \"Dispositivo\":1, \"Humedad\":\"" + str(humidity) + "\"}"
+        jsonValue = json.loads(data)
+        d = ast.literal_eval(str(jsonValue))
+        db.medidas.insert(d)
+        print(json)
+```
+
+Al igual que con GET, realizamos la conexión con la base de datos, pero al ser una petición POST, la función es justo la contraria: almacenar información en la base de datos.
+
+Con ```self.request.body.decode('utf-8')``` obtenemos el cuerpo de la petición y después formamos el JSON que queremos almacenar en mongo: ```db.medidas.inser(d)```
+
+Y eso es todo, como se puede comprobar, no tiene complejidad.
+
+Para conectar Tornado con MongoDB hemos utilizado PyMongo. 
+
+```python
+from pymongo import MongoClient
+
+...
+
+self.con = MongoClient()
+self.database = self.con["medidas"]
+```
