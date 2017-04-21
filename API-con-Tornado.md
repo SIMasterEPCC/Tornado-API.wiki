@@ -54,4 +54,7 @@ Para ejecutar el script usamos python:
 python2.7 script.py
 ```
 
-En el momento que esté levantada, si vamos a un navegador y abrimos la web: http://IP-DEL-SERVIDOR:8888/ Aparecerá por pantalla "Hello, world".
+En el momento que esté levantada, si vamos a un navegador y abrimos la web: http://IP-DEL-SERVIDOR:8888/, aparecerá por pantalla "Hello, world".
+
+## Nuestra API.
+
