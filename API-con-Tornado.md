@@ -98,7 +98,7 @@ Sobre la operación POST:
 
 Al igual que con GET, realizamos la conexión con la base de datos, pero al ser una petición POST, la función es justo la contraria: almacenar información en la base de datos.
 
-Con ```self.request.body.decode('utf-8')``` obtenemos el cuerpo de la petición y después formamos el JSON que queremos almacenar en mongo: ```db.medidas.inser(d)```
+Con ```self.request.body.decode('utf-8')``` obtenemos el cuerpo de la petición y después formamos el JSON que queremos almacenar en mongo: ```db.medidas.inser(d)```.
 
 Y eso es todo, como se puede comprobar, no tiene complejidad.
 
