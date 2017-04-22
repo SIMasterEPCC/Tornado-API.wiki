@@ -112,3 +112,8 @@ from pymongo import MongoClient
 self.con = MongoClient()
 self.database = self.con["medidas"]
 ```
+
+**Instalación de PyMongo**
+```bash
+python -m pip install pymongo
+```
